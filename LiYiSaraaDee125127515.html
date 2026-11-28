@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Humanities Portfolio | LiYiSaraaDee</title>
+    <style>
+        /* --- GLOBAL STYLES --- */
+        :root {
+            --primary: #1e293b;
+            --accent: #3b82f6;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #334155;
+            --border: #e2e8f0;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER (Top Left Name + Top Right 6 Short Names) --- */
+        header {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 1rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .site-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+        }
+        .site-title span {
+            color: #60a5fa;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        nav a:hover, nav a.active {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* --- MAIN MIDDLE AREA --- */
+        main {
+            flex: 1;
+            max-width: 1150px;
+            width: 100%;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+        .hero-intro {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .hero-intro h1 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- 6 BOXES GRID IN MIDDLE AREA --- */
+        .grid-6-boxes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.75rem;
+        }
+        .box-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .box-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
+            border-color: var(--accent);
+        }
+        .box-number {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--accent);
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        .box-card h2 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+        .box-card p {
+            font-size: 0.95rem;
+            color: #64748b;
+            margin-bottom: 1.25rem;
+        }
+        .box-btn {
+            align-self: flex-start;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* --- SUBPAGE VIEW STYLES --- */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .subpage-container {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .subpage-container h1 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .sub-block {
+            margin-bottom: 2rem;
+            padding: 1.25rem;
+            background: #f8fafc;
+            border-left: 4px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+        }
+        .sub-block h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.85rem;
+            margin-top: 0.75rem;
+        }
+        table.dc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        table.dc-table th, table.dc-table td {
+            border: 1px solid var(--border);
+            padding: 0.75rem;
+            text-align: left;
+        }
+        table.dc-table th {
+            background-color: #f1f5f9;
+            color: var(--primary);
+            width: 30%;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER: Appears on Home and Every Subpage -->
+    <header>
+        <a class="site-title" onclick="showPage('home')">My<span>DH</span>Portfolio</a>
+        <nav>
+            <ul>
+                <li><a onclick="showPage('reflection')" id="nav-reflection">1. Reflection</a></li>
+                <li><a onclick="showPage('first-design')" id="nav-first-design">2. First Design</a></li>
+                <li><a onclick="showPage('3d-object')" id="nav-3d-object">3. 3D Object</a></li>
+                <li><a onclick="showPage('pecha-kucha')" id="nav-pecha-kucha">4. Pecha Kucha</a></li>
+                <li><a onclick="showPage('gp-museum')" id="nav-gp-museum">5. GP Museum</a></li>
+                <li><a onclick="showPage('myself')" id="nav-myself">6. Myself Info</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN MIDDLE CONTENT AREA -->
+    <main>
+
+        <!-- HOME VIEW: THE 6 BOXES IN THE MIDDLE AREA -->
+        <section id="home" class="page-section active">
+            <div class="hero-intro">
+                <h1>Digital Art &amp; Humanities Portfolio</h1>
+                <p>Select any of the 6 modules below or use the top-right navigation bar to explore each subpage.</p>
+            </div>
+
+            <div class="grid-6-boxes">
+                <!-- Box 1 -->
+                <div class="box-card" onclick="showPage('reflection')">
+                    <div>
+                        <div class="box-number">Module 01</div>
+                        <h2>Reflection Page</h2>
+                        <p>Main Idea: Critical reflections on class topics, Canvas discussions, Library visit, Nano Nagle Place, Butter Museum, and the GP Museum website.</p>
+                    </div>
+                    <span class="box-btn">Open Subpage &rarr;</span>
+                </div>
+
+                <!-- Box 2 -->
+                <div class="box-card" onclick="showPage('first-design')">
+                    <div>
+                        <div class="box-number">Module 02</div>
+                        <h2>First Website Design</h2>
+                        <p>Main Idea: Documentation of my initial website prototype, featuring the original HTML/CSS source code and interface printscreens.</p>
+                    </div>
+                    <span class="box-btn">Open Subpage &rarr;</span>
+                </div>
+
+                <!-- Box 3 -->
+                <div class="box-card" onclick="showPage('3d-object')">
+                    <div>
+                        <div class="box-number">Module 03</div>
+                        <h2>3D Object &amp; Dublin Core</h2>
+                        <p>Main Idea: Digital preservation of a 3D cultural artifact cataloged with standardized Dublin Core metadata elements.</p>
+                    </div>
+                    <span class="box-btn">Open Subpage &rarr;</span>
+                </div>
+
+                <!-- Box 4 -->
+                <div class="box-card" onclick="showPage('pecha-kucha')">
+                    <div>
+                        <div class="box-number">Module 04</div>
+                        <h2>Pecha Kucha</h2>
+                        <p>Main Idea: Rapid 20x20 visual storytelling presentation accompanied by the complete spoken script for the video.</p>
+                    </div>
+                    <span class="box-btn">Open Subpage &rarr;</span>
+                </div>
+
+                <!-- Box 5 -->
+                <div class="box-card" onclick="showPage('gp-museum')">
+                    <div>
+                        <div class="box-number">Module 05</div>
+                        <h2>GP Museum Link</h2>
+                        <p>Main Idea: Direct portal and overview connecting to our collaborative Group Project (GP) Museum digital exhibition.</p>
+                    </div>
+                    <span class="box-btn">Open Subpage &rarr;</span>
+                </div>
+
+                <!-- Box 6 -->
+                <div class="box-card" onclick="showPage('myself')">
+                    <div>
+                        <div class="box-number">Module 06</div>
+                        <h2>Myself Info</h2>
+                        <p>Main Idea: Personal introduction, academic background, and creative interests in Digital Art, Humanities, and IT.</p>
+                    </div>
+                    <span class="box-btn">Open Subpage &rarr;</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUBPAGE 1: REFLECTION PAGE -->
+        <section id="reflection" class="page-section">
+            <div class="subpage-container">
+                <a class="back-btn" onclick="showPage('home')">&larr; Back to 6 Boxes Home</a>
+                <h1>1. Reflection Page</h1>
+
+                <div class="sub-block">
+                    <h3>1.1 Overall Reflection on Class Topics &amp; Canvas Discussion Forum</h3>
+                    <p>[Write your reflection here on the key theories raised in lectures and your engagement with classmates on the Canvas discussion board.]</p>
+                </div>
+
+                <div class="sub-block">
+                    <h3>1.2 Library Visit</h3>
+                    <p>[Write your reflection on the library session, archival research, and digital cataloging systems.]</p>
+                </div>
+
+                <div class="sub-block">
+                    <h3>1.3 Nano Nagle Place</h3>
+                    <p>[Write your reflection on how Nano Nagle Place uses interactive media and spatial storytelling to present heritage.]</p>
+                </div>
+
+                <div class="sub-block">
+                    <h3>1.4 Butter Museum</h3>
+                    <p>[Write your reflection on the Cork Butter Museum exhibition, material culture, and curation style.]</p>
+                </div>
+
+                <div class="sub-block">
+                    <h3>1.5 GP Museum Website Reflection</h3>
+                    <p>[Write your reflection on the collaborative process of designing and launching the Group Project Museum website.]</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUBPAGE 2: FIRST WEBSITE DESIGN CODE + PRINTSCREEN -->
+        <section id="first-design" class="page-section">
+            <div class="subpage-container">
+                <a class="back-btn" onclick="showPage('home')">&larr; Back to 6 Boxes Home</a>
+                <h1>2. First Website Design Code &amp; Printscreen</h1>
+
+                <div class="sub-block">
+                    <h3>2.1 Website Printscreen (Screenshot)</h3>
+                    <p>Below is the screenshot of my first website prototype:</p>
+                    <!-- Upload your screenshot to GitHub and replace 'screenshot.png' with your file name -->
+                    <img src="screenshot.png" alt="Printscreen of my first website design" style="max-width:100%; border:1px solid #cbd5e1; border-radius:8px; margin-top:10px; padding:10px;">
+                </div>
+
+                <div class="sub-block">
+                    <h3>2.2 Original HTML/CSS Code</h3>
+                    <p>Here is the foundational code used to build my first webpage:</p>
+                    <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;My First Webpage&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello World!&lt;/h1&gt;
+    &lt;p&gt;This was my first experiment with HTML on GitHub Pages.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUBPAGE 3: 3D OBJECT WITH DUBLIN CORE -->
+        <section id="3d-object" class="page-section">
+            <div class="subpage-container">
+                <a class="back-btn" onclick="showPage('home')">&larr; Back to 6 Boxes Home</a>
+                <h1>3. 3D Object with Dublin Core Metadata</h1>
+
+                <div class="sub-block">
+                    <h3>3D Artifact Preview / Embed</h3>
+                    <p>[Insert your Sketchfab / 3D viewer iframe or 3D object image here.]</p>
+                </div>
+
+                <h3>Dublin Core Metadata Record</h3>
+                <table class="dc-table">
+                    <tr><th>Title</th><td>[Name of your 3D Object]</td></tr>
+                    <tr><th>Creator</th><td>[Creator / Artist / Maker]</td></tr>
+                    <tr><th>Subject</th><td>[Keywords / Cultural Heritage Classification]</td></tr>
+                    <tr><th>Description</th><td>[Detailed physical and historical description of the 3D object]</td></tr>
+                    <tr><th>Publisher</th><td>[University / Digital Archive Name]</td></tr>
+                    <tr><th>Contributor</th><td>[Digitization Team / Your Name]</td></tr>
+                    <tr><th>Date</th><td>[Creation Date / Digitization Date]</td></tr>
+                    <tr><th>Type</th><td>PhysicalObject / 3D Model</td></tr>
+                    <tr><th>Format</th><td>model/gltf-binary (.glb) / Photogrammetry Mesh</td></tr>
+                    <tr><th>Identifier</th><td>[Unique Object ID / URL]</td></tr>
+                    <tr><th>Source</th><td>[Original Collection / Museum Source]</td></tr>
+                    <tr><th>Language</th><td>en</td></tr>
+                    <tr><th>Relation</th><td>[Related Exhibition or Collection]</td></tr>
+                    <tr><th>Coverage</th><td>[Geographic Location / Time Period]</td></tr>
+                    <tr><th>Rights</th><td>Creative Commons Attribution-NonCommercial (CC BY-NC)</td></tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- SUBPAGE 4: PECHA KUCHA -->
+        <section id="pecha-kucha" class="page-section">
+            <div class="subpage-container">
+                <a class="back-btn" onclick="showPage('home')">&larr; Back to 6 Boxes Home</a>
+                <h1>4. Pecha Kucha Presentation</h1>
+
+                <div class="sub-block">
+                    <h3>Pecha Kucha Video / Slides</h3>
+                    <p>[Embed your Pecha Kucha video link or YouTube iframe here.]</p>
+                </div>
+
+                <div class="sub-block">
+                    <h3>4.1 Full Script for the Pecha Kucha Video</h3>
+                    <p><strong>Slide 1 (0:00 - 0:20):</strong> [Paste your spoken script for Slide 1 here...]</p>
+                    <p><strong>Slide 2 (0:20 - 0:40):</strong> [Paste your spoken script for Slide 2 here...]</p>
+                    <p><strong>Slide 3 (0:40 - 1:00):</strong> [Paste your spoken script for Slide 3 here...]</p>
+                    <p><em>(Continue adding your script segments here...)</em></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUBPAGE 5: LINK TO GP MUSEUM PAGE -->
+        <section id="gp-museum" class="page-section">
+            <div class="subpage-container">
+                <a class="back-btn" onclick="showPage('home')">&larr; Back to 6 Boxes Home</a>
+                <h1>5. Link to the GP Museum Page</h1>
+
+                <div class="sub-block">
+                    <h3>Explore Our Group Project (GP) Digital Museum</h3>
+                    <p>Click the button below to visit our live Group Project Museum exhibition website:</p>
+                    <p style="margin-top: 1rem;">
+                        <a href="https://example.com" target="_blank" style="background: var(--accent); color: white; padding: 0.75rem 1.5rem; border-radius: 6px; text-decoration: none; font-weight: 600; display: inline-block;">
+                            Visit GP Museum Website &nearr;
+                        </a>
+                    </p>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: #64748b;">
+                        *(Replace <code>https://example.com</code> in the code with your actual GP Museum URL!)*
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUBPAGE 6: MYSELF INFO -->
+        <section id="myself" class="page-section">
+            <div class="subpage-container">
+                <a class="back-btn" onclick="showPage('home')">&larr; Back to 6 Boxes Home</a>
+                <h1>6. Myself Info</h1>
+
+                <div class="sub-block">
+                    <h3>6.1 Name</h3>
+                    <p><strong>Full Name / Student ID:</strong> LiYiSaraaDee (125127515)</p>
+                </div>
+
+                <div class="sub-block">
+                    <h3>6.2 Background</h3>
+                    <p>[Write a short paragraph about your academic background, your major, your interest in Digital Humanities and Digital Art, and what skills you gained in this course.]</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        &copy; 2026 Digital Art &amp; Humanities Portfolio | Hosted on GitHub Pages
+    </footer>
+
+    <!-- JAVASCRIPT FOR SWITCHING BETWEEN HOME & 6 SUBPAGES -->
+    <script>
+        function showPage(pageId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            // Remove active highlight from nav links
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            // Show selected section
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Highlight current nav link if on a subpage
+            const activeNav = document.getElementById('nav-' + pageId);
+            if (activeNav) {
+                activeNav.classList.add('active');
+            }
+
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
